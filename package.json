@@ -1,0 +1,29 @@
+{
+  "name": "geopolitical-market-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Final Year Project - Geopolitical Market Analysis with AI",
+  "scripts": {
+    "dev": "vite",
+    "server": "python backend/server.py",
+    "start": "concurrently \"npm:server\" \"npm:dev\"",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.12.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.19",
+    "concurrently": "^9.2.1",
+    "postcss": "^8.4.39",
+    "tailwindcss": "^3.4.4",
+    "vite": "^5.3.1"
+  }
+}
