@@ -23,7 +23,7 @@ function S({ size = 18, className = '', strokeWidth = 1.75, children }) {
 export const Overview = (p) => (
   <S {...p}><rect x="3" y="3" width="7" height="9" rx="1.5" /><rect x="14" y="3" width="7" height="5" rx="1.5" /><rect x="14" y="12" width="7" height="9" rx="1.5" /><rect x="3" y="16" width="7" height="5" rx="1.5" /></S>
 );
-export const Events = (p) => (
+export const News = (p) => (
   <S {...p}><path d="M4 4h12a2 2 0 0 1 2 2v12a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V4Z" /><path d="M8 8h6M8 12h6M8 16h3" /></S>
 );
 export const Markets = (p) => (

@@ -18,7 +18,7 @@ import {
 
 const NAV = [
   { id: 'overview', label: 'Overview', icon: Icon.Overview },
-  { id: 'events', label: 'Events', icon: Icon.Events },
+  { id: 'news', label: 'News', icon: Icon.News },
   { id: 'markets', label: 'Markets', icon: Icon.Markets },
   { id: 'risk', label: 'Risk', icon: Icon.Risk },
   { id: 'ai-chat', label: 'AI Chat', icon: Icon.Chat, ai: true },
@@ -27,10 +27,10 @@ const NAV = [
 
 const PAGE = {
   overview: { title: 'Market Overview', sub: 'Real-time geopolitical & market pulse' },
-  events: { title: 'Event Intelligence', sub: 'Live global events with AI analysis' },
+  news: { title: 'News Intelligence', sub: 'Live global news with AI analysis' },
   markets: { title: 'Global Markets', sub: 'Indices and FX performance' },
   risk: { title: 'Risk Assessment', sub: 'Regional exposure & data provenance' },
-  'ai-chat': { title: 'AI Market Assistant', sub: 'Ask anything about events or markets' },
+  'ai-chat': { title: 'AI Market Assistant', sub: 'Ask anything about the news or markets' },
   briefing: { title: 'AI Daily Briefing', sub: 'Bloomberg-style report, generated on demand' },
 };
 
@@ -99,13 +99,13 @@ Use simple language. Be specific.`;
     setChatMessages(newMessages);
 
     let context = 'Current dashboard data:\n';
-    context += `- Total events tracked: ${events.length}\n`;
+    context += `- Total news articles tracked: ${events.length}\n`;
     context += `- Tension Index: ${calculateTension()}/100\n`;
     if (sp500Data.length > 0) {
       const change = getSp500Change();
       context += `- S&P 500 3-year change: ${change ? change.toFixed(1) : 0}%\n`;
     }
-    context += '\nRecent top events:\n';
+    context += '\nRecent top news:\n';
     for (let i = 0; i < Math.min(5, events.length); i++) {
       context += `- ${events[i].date}: ${events[i].title} (${events[i].type}, severity ${events[i].severity})\n`;
     }
@@ -156,8 +156,8 @@ Respond with this exact format:
     setBriefing('');
     let dataContext = 'GEOPOLITICAL MARKET DATA:\n\n';
     dataContext += `Tension Index: ${calculateTension()}/100\n`;
-    dataContext += `Total events: ${events.length}\n\n`;
-    dataContext += 'TOP 5 EVENTS:\n';
+    dataContext += `Total news articles: ${events.length}\n\n`;
+    dataContext += 'TOP 5 NEWS STORIES:\n';
     for (let i = 0; i < Math.min(5, events.length); i++) {
       dataContext += `${i + 1}. ${events[i].title} (${events[i].region}, ${events[i].type}, severity ${events[i].severity})\n`;
     }
@@ -461,7 +461,7 @@ Keep it under 300 words. Be specific and data-driven.`;
                   {/* KPI row */}
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     <StatCard
-                      index={0} label="Total Events" icon={<Icon.Events size={15} />}
+                      index={0} label="News Articles" icon={<Icon.News size={15} />}
                       value={<AnimatedNumber value={events.length} />}
                       sub={`${highSeverityCount} high severity · ${activeRegions} regions`}
                       sparkData={events.map((e) => e.severity)} sparkColor="#818cf8"
@@ -494,7 +494,7 @@ Keep it under 300 words. Be specific and data-driven.`;
                   <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
                     <Card className="flex flex-col items-center justify-center p-6">
                       <SectionTitle title="Tension Index" subtitle="Composite geopolitical risk" />
-                      <GaugeRing value={tension} color={tensionColor} label={tensionLabel} sub={`from ${events.length} events`} />
+                      <GaugeRing value={tension} color={tensionColor} label={tensionLabel} sub={`from ${events.length} articles`} />
                       <div className="mt-5 flex w-full items-center justify-between text-[11px] text-slate-500">
                         <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-emerald-500" />Calm</span>
                         <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-amber-500" />Elevated</span>
@@ -521,15 +521,15 @@ Keep it under 300 words. Be specific and data-driven.`;
                     </ChartCard>
                   </div>
 
-                  {/* Events + region */}
+                  {/* News + region */}
                   <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
                     <Card className="p-5">
-                      <SectionTitle title="Latest Events" subtitle="Click an event for AI analysis" icon={<Icon.Events size={16} />} />
+                      <SectionTitle title="Latest News" subtitle="Click a story for AI analysis" icon={<Icon.News size={16} />} />
                       <div className="-mr-2 max-h-[360px] space-y-1.5 overflow-y-auto pr-2">
                         {events.slice(0, 8).map((event) => (
                           <button
                             key={event.id}
-                            onClick={() => { setSelectedEvent(event); setActiveTab('events'); }}
+                            onClick={() => { setSelectedEvent(event); setActiveTab('news'); }}
                             className="group flex w-full items-start gap-3 rounded-xl border border-transparent p-3 text-left transition-colors hover:border-white/[0.08] hover:bg-white/[0.03]"
                           >
                             <span className={cn('mt-1.5 h-2 w-2 flex-shrink-0 rounded-full', event.severity >= 8 ? 'bg-rose-500' : event.severity >= 6 ? 'bg-amber-500' : 'bg-yellow-500')} />
@@ -545,14 +545,14 @@ Keep it under 300 words. Be specific and data-driven.`;
                       </div>
                     </Card>
 
-                    <ChartCard title="Events by Region" subtitle="Distribution from GDELT" icon={<Icon.Globe size={16} />}>
+                    <ChartCard title="News by Region" subtitle="Distribution from GDELT" icon={<Icon.Globe size={16} />}>
                       <ResponsiveContainer width="100%" height={300}>
                         <BarChart data={regionRisk} layout="vertical" margin={{ top: 0, right: 16, left: 8, bottom: 0 }}>
                           <CartesianGrid strokeDasharray="3 3" stroke={GRID} horizontal={false} />
                           <XAxis type="number" stroke={AXIS} fontSize={11} tickLine={false} axisLine={false} />
                           <YAxis type="category" dataKey="region" stroke={AXIS} fontSize={11} width={84} tickLine={false} axisLine={false} />
                           <Tooltip content={<ChartTooltip />} cursor={{ fill: '#ffffff08' }} />
-                          <Bar dataKey="events" name="Events" radius={[0, 6, 6, 0]} barSize={18}>
+                          <Bar dataKey="events" name="Articles" radius={[0, 6, 6, 0]} barSize={18}>
                             {regionRisk.map((r, i) => <Cell key={i} fill={r.color} />)}
                           </Bar>
                         </BarChart>
@@ -562,8 +562,8 @@ Keep it under 300 words. Be specific and data-driven.`;
                 </div>
               )}
 
-              {/* ============ EVENTS ============ */}
-              {activeTab === 'events' && (
+              {/* ============ NEWS ============ */}
+              {activeTab === 'news' && (
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <span className="text-xs font-medium text-slate-500">Filter</span>
@@ -573,7 +573,7 @@ Keep it under 300 words. Be specific and data-driven.`;
                     <select value={filterRegion} onChange={(e) => setFilterRegion(e.target.value)} className="rounded-lg border border-white/[0.08] bg-ink-850 px-3 py-2 text-sm text-slate-200 outline-none focus:border-brand-500">
                       <option>All</option><option>Americas</option><option>Europe</option><option>Middle East</option><option>Asia</option><option>Africa</option><option>Global</option>
                     </select>
-                    <Badge className="ml-auto">{filteredEvents.length} events</Badge>
+                    <Badge className="ml-auto">{filteredEvents.length} articles</Badge>
                   </div>
 
                   <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
@@ -636,7 +636,7 @@ Keep it under 300 words. Be specific and data-driven.`;
 
                         {/* AI analysis */}
                         <AiPanel
-                          title="AI Event Analysis" subtitle="Expert market read on this event"
+                          title="AI News Analysis" subtitle="Expert market read on this story"
                           button={aiAnalysisLoading ? 'Analysing…' : 'Analyse'} loading={aiAnalysisLoading}
                           onClick={() => analyseEvent(selectedEvent)}
                         >
@@ -650,7 +650,7 @@ Keep it under 300 words. Be specific and data-driven.`;
 
                         {/* Sentiment */}
                         <AiPanel
-                          title="AI Sentiment Classification" subtitle="Predict market direction from this event"
+                          title="AI Sentiment Classification" subtitle="Predict market direction from this story"
                           button={sentimentLoading ? 'Classifying…' : 'Classify'} loading={sentimentLoading}
                           onClick={() => classifySentiment(selectedEvent)}
                         >
@@ -774,13 +774,13 @@ Keep it under 300 words. Be specific and data-driven.`;
               {activeTab === 'risk' && (
                 <div className="space-y-5">
                   <Card className="p-5">
-                    <SectionTitle title="Regional Risk Assessment" subtitle="Calculated from GDELT events" icon={<Icon.Risk size={16} />} />
+                    <SectionTitle title="Regional Risk Assessment" subtitle="Calculated from GDELT news coverage" icon={<Icon.Risk size={16} />} />
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                       {regionRisk.map((r, i) => (
                         <Card key={r.region} hover className="animate-fade-in-up p-5" style={{ animationDelay: `${i * 60}ms` }}>
                           <div className="flex items-center justify-between">
                             <h3 className="text-sm font-semibold text-slate-100">{r.region}</h3>
-                            <Badge dot color={r.color}>{r.events} events</Badge>
+                            <Badge dot color={r.color}>{r.events} articles</Badge>
                           </div>
                           <div className="mt-3 font-mono text-3xl font-bold" style={{ color: r.color }}>
                             <AnimatedNumber value={r.risk} />
@@ -833,7 +833,7 @@ Keep it under 300 words. Be specific and data-driven.`;
                       {chatMessages.length === 0 && (
                         <div className="flex h-full flex-col items-center justify-center text-center">
                           <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/[0.04] text-violet-400"><Icon.Sparkles size={24} /></div>
-                          <p className="text-sm text-slate-400">Ask about events, markets, or risk.</p>
+                          <p className="text-sm text-slate-400">Ask about the news, markets, or risk.</p>
                           <div className="mt-4 flex flex-wrap justify-center gap-2">
                             {['What are the biggest market risks right now?', 'Explain the tension index trend', 'Which sectors should I avoid this month?'].map((q) => (
                               <button key={q} onClick={() => setChatInput(q)} className="rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-xs text-slate-300 hover:bg-white/[0.06]">{q}</button>
@@ -863,7 +863,7 @@ Keep it under 300 words. Be specific and data-driven.`;
                           type="text" value={chatInput}
                           onChange={(e) => setChatInput(e.target.value)}
                           onKeyDown={(e) => { if (e.key === 'Enter') sendChatMessage(); }}
-                          placeholder="Ask anything about the markets or events…"
+                          placeholder="Ask anything about the markets or news…"
                           className="flex-1 bg-transparent px-3 py-2 text-sm text-slate-100 outline-none placeholder:text-slate-600"
                           disabled={chatLoading}
                         />
@@ -897,7 +897,7 @@ Keep it under 300 words. Be specific and data-driven.`;
                       <div className="flex h-80 flex-col items-center justify-center text-center">
                         <Spinner size={28} className="text-violet-400" />
                         <p className="mt-4 text-sm text-slate-300">Writing your briefing…</p>
-                        <p className="mt-1 text-xs text-slate-500">Analysing {events.length} events and 5 indices</p>
+                        <p className="mt-1 text-xs text-slate-500">Analysing {events.length} news articles and 5 indices</p>
                       </div>
                     )}
                     {!briefingLoading && !briefing && (
